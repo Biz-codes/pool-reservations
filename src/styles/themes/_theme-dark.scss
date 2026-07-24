@@ -1,0 +1,55 @@
+// Dark Theme
+// Alternative dark color scheme for the app
+
+body.dark-theme {
+  // Use SASS variables where relevant so themes follow your variable updates
+  --bs-primary: #{$primary};
+  --bs-secondary: #{$secondary};
+  --bs-body-bg: #111827;
+  --bs-body-color: #f3f4f6;
+  --bs-border-color: #374151;
+  --bs-gradient-bg: linear-gradient(135deg, #{$primary-dark} 0%, #111827 100%);
+
+  background: var(--bs-gradient-bg);
+  color: var(--bs-body-color);
+
+  header {
+    background-color: #111827;
+    border-bottom-color: var(--bs-border-color);
+  }
+
+  footer {
+    background-color: #374151;
+    border-top-color: var(--bs-border-color);
+  }
+
+  .card {
+    background-color: #1f2937;
+    border-color: var(--bs-border-color);
+    color: var(--bs-body-color);
+  }
+
+  .form-control {
+    background-color: #374151;
+    border-color: var(--bs-border-color);
+    color: var(--bs-body-color);
+
+    &:focus {
+      background-color: #374151;
+      border-color: var(--bs-primary);
+      color: var(--bs-body-color);
+    }
+
+    &::placeholder {
+      color: #9ca3af;
+    }
+  }
+
+  .form-label { color: var(--bs-body-color); }
+
+  .alert {
+    background-color: #374151;
+    border-color: var(--bs-border-color);
+    color: var(--bs-body-color);
+  }
+}

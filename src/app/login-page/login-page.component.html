@@ -1,0 +1,39 @@
+<div class="d-flex justify-content-center py-5 px-3">
+  <div class="w-100" style="max-width: 450px">
+    <div class="card shadow border-0 rounded-4">
+      <div class="card-body p-5">
+        <h2 class="h4 text-center fw-bold mb-4">Member Login</h2>
+
+        <form class="d-flex flex-column gap-3" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+          @if (errorMessage) {
+          <div class="alert alert-danger mb-0 text-sm" role="alert">
+            {{ errorMessage }}
+          </div>
+          }
+
+          <div>
+            <label for="loginIdentifier" class="form-label fw-semibold mb-2">Email or Phone Number</label>
+            <input class="form-control form-control-lg" type="text" id="loginIdentifier" formControlName="loginIdentifier" placeholder="Enter email or phone" />
+            @if (loginForm.get('loginIdentifier')?.touched && loginForm.get('loginIdentifier')?.invalid) {
+            <div class="form-text text-danger mt-1">
+              Please enter a valid email or phone number (minimum 3 characters).
+            </div>
+            }
+          </div>
+
+          <div>
+            <label for="password" class="form-label fw-semibold mb-2">Password</label>
+            <input class="form-control form-control-lg" type="password" id="password" formControlName="password" placeholder="Enter password" />
+            @if (loginForm.get('password')?.touched && loginForm.get('password')?.invalid) {
+            <div class="form-text text-danger mt-1">Password must be at least 6 characters long.</div>
+            }
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg mt-2" [disabled]="isLoading">
+            {{ isLoading ? 'Logging In...' : 'Log In' }}
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

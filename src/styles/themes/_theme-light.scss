@@ -1,0 +1,22 @@
+// Light Theme - maps to SASS variables in _variables.scss
+:root {
+  // Expose Bootstrap-compatible CSS variables using SASS variables
+  --bs-primary: #{$primary};
+  --bs-primary-dark: #{$primary-dark};
+  --bs-secondary: #{$secondary};
+  --bs-secodary-light: #{$secondary-light};
+  --bs-body-bg: #{$light};
+  --bs-body-color: #{$dark};
+  --bs-border-color: #e5e7eb;
+
+  // Background gradient uses primary -> primary-dark
+  --bs-gradient-bg: linear-gradient(135deg, #{$secondary-light} 0%, #{$secondary} 100%);
+}
+
+body {
+  background: var(--bs-gradient-bg);
+  color: var(--bs-body-color);
+}
+
+header { background-color: var(--bs-body-bg); }
+footer { background-color: var(--bs-light, #f8f9fa); }

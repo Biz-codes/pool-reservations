@@ -1,1 +1,59 @@
-/* You can add global styles to this file, and also import other style files */
+// Import Bootstrap SCSS with custom variable overrides
+@import "styles/themes/variables";
+@import "bootstrap/scss/bootstrap";
+
+// Import themes
+@import "styles/themes/theme-light";
+@import "styles/themes/theme-dark";
+
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+// Global app styles
+body {
+  font-family: "Caudex", serif;
+  font-weight: 400;
+  font-style: normal;
+  margin: 0;
+  min-height: 100vh;
+}
+
+header {
+  font-family: "Caudex", serif;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.caudex-bold {
+  font-family: "Caudex", serif;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.caudex-regular-italic {
+  font-family: "Caudex", serif;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.caudex-bold-italic {
+  font-family: "Caudex", serif;
+  font-weight: 700;
+  font-style: italic;
+}
+
+.btn-primary {
+  // 1. Force the hover states to swap colors
+  --bs-btn-hover-color: #{$primary};       // Text color on hover
+  --bs-btn-hover-bg: #{$light};              // Background color on hover
+  --bs-btn-hover-border-color: #{$primary}; // Border color on hover
+
+  // 2. Force the focus/glow ring to follow the exact same rules
+  --bs-btn-focus-color: #{$primary};
+  --bs-btn-focus-bg: #{$light};
+  --bs-btn-focus-border-color: #{$primary};
+
+  // 3. Force the active/clicked state to follow the exact same rules
+  --bs-btn-active-color: #{$primary};
+  --bs-btn-active-bg: #{$light};
+  --bs-btn-active-border-color: #{$primary};
+}
